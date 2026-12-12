@@ -2,9 +2,9 @@
 :root {
   --bg: #ffffff;
   --surface: #f4f6f8;
-  --text: #1b1f23;          /* 16.4:1 */
+  --text: #1b1f23;          /* 16.6:1 */
   --text-muted: #4a5560;    /* 7.6:1 */
-  --primary: #0b57d0;       /* 6.7:1 on white; white text on it 6.7:1 */
+  --primary: #0b57d0;       /* 6.4:1 on white; white text on it 6.4:1 */
   --primary-hover: #0842a0;
   --border: #6b7785;        /* 4.6:1: meets 3:1 UI contrast */
   --danger: #b3261e;        /* 6.5:1 */
