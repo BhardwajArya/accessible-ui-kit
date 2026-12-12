@@ -23,7 +23,7 @@ Four WCAG 2.2 AA components in plain HTML, CSS and JavaScript (no frameworks, no
 | axe violations (rules) | **8** (38 elements) | **0** (every state, see below) |
 | Lighthouse accessibility | **52** | **100** |
 
-Fill the X values from your own runs. States covered by the axe tests: default, modal open, each of the 3 tabs, accordion expanded, form with errors, form success.
+
 
 ## Run it
 
