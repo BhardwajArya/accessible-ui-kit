@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  INTENTIONALLY BROKEN. This page is the "before" baseline for accessible-ui-kit.
+  It contains deliberate WCAG failures so axe/Lighthouse have something to measure.
+  Do NOT copy any of this into real code.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Support Portal (before)</title>
+<meta name="viewport" content="user-scalable=no, width=device-width">
+<style>
+  body { font-family: sans-serif; background: #fff; color: #aaa; margin: 0; }
+  .top { background: #eee; padding: 10px; }
+  .top span { color: #ccc; margin-right: 12px; cursor: pointer; }
+  .btn { background: #9cf; color: #fff; padding: 2px 6px; display: inline-block; cursor: pointer; font-size: 10px; }
+  .tabs div { display: inline-block; padding: 4px; color: #bbb; cursor: pointer; }
+  .panel { color: #ccc; }
+  input, textarea { outline: none; border: 1px solid #eee; }
+  .err { color: #fbb; }
+  .box { width: 900px; }
+  .footer { background: #ddd; color: #ccc; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <img src="logo.png">
+  <span onclick="">Home</span><span onclick="">Tickets</span><span onclick="">Help</span>
+</div>
+<div class="box">
+  <font size="6">Support Portal</font>
+  <h4>Welcome</h4>
+  <h2>Get help fast</h2>
+
+  <div class="btn" onclick="alert('open')">Open a ticket</div>
+
+  <div class="tabs">
+    <div onclick="">Open tickets</div><div onclick="">Knowledge base</div><div onclick="">Contact</div>
+  </div>
+  <div class="panel">You have 3 open tickets.</div>
+
+  <div class="btn" onclick="">FAQ: How do I reset my password?</div>
+  <div style="display:none">Use the reset link on the sign-in page.</div>
+
+  <h3>Contact us</h3>
+  <input type="text" placeholder="Name"><br><br>
+  <input type="text" placeholder="Email"><br><br>
+  <textarea placeholder="Message"></textarea><br><br>
+  <select><option>Billing</option><option>Technical</option></select><br><br>
+  <span class="err">Please fill in the form</span>
+  <div class="btn" onclick="">Send</div>
+</div>
+<div class="footer">&copy; Example Support Co. <a href="#">Click here</a> <a href="#">Click here</a></div>
+</body>
+</html>

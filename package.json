@@ -1,0 +1,16 @@
+{
+  "name": "accessible-ui-kit",
+  "version": "1.0.0",
+  "description": "Accessible modal, tabs, accordion and form in vanilla HTML/CSS/JS, tested with axe-core + Playwright",
+  "private": true,
+  "scripts": {
+    "start": "http-server . -p 4173 -c-1 --silent",
+    "test": "playwright test",
+    "test:baseline": "BASELINE=1 playwright test tests/baseline.spec.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "http-server": "^14.1.1"
+  }
+}
