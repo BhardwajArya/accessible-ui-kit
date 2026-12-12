@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Portal | accessible-ui-kit</title>
+  <meta name="description" content="Accessible modal, tabs, accordion and form built with vanilla HTML, CSS and JavaScript.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./">Support Portal</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#tickets" aria-current="page">Tickets</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main" tabindex="-1">
+      <h1>How can we help?</h1>
+      <p class="lede">Find answers, track your tickets or send us a message.</p>
+      <button type="button" class="btn" id="open-ticket" aria-haspopup="dialog">Open a new ticket</button>
+
+      <section id="tickets" aria-labelledby="tickets-heading">
+        <h2 id="tickets-heading">Your support</h2>
+        <div class="tabs" id="support-tabs">
+          <div role="tablist" aria-label="Support sections">
+            <button type="button" role="tab" id="tab-open" aria-controls="panel-open" aria-selected="true">Open tickets</button>
+            <button type="button" role="tab" id="tab-kb" aria-controls="panel-kb" aria-selected="false" tabindex="-1">Knowledge base</button>
+            <button type="button" role="tab" id="tab-status" aria-controls="panel-status" aria-selected="false" tabindex="-1">Service status</button>
+          </div>
+          <div role="tabpanel" id="panel-open" aria-labelledby="tab-open" tabindex="0">
+            <p>You have 3 open tickets. The most recent was updated today.</p>
+          </div>
+          <div role="tabpanel" id="panel-kb" aria-labelledby="tab-kb" tabindex="0" hidden>
+            <p>Browse guides on accounts, billing and troubleshooting.</p>
+          </div>
+          <div role="tabpanel" id="panel-status" aria-labelledby="tab-status" tabindex="0" hidden>
+            <p>All systems are operational.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="accordion" id="faq-accordion">
+          <div class="accordion__item">
+            <h3><button type="button" class="accordion__trigger" id="acc-1" aria-expanded="false" aria-controls="acc-panel-1">How do I reset my password?</button></h3>
+            <div class="accordion__panel" id="acc-panel-1" role="region" aria-labelledby="acc-1" hidden>
+              <p>Use the "Forgot password" link on the sign-in page. We will email you a reset link that expires in one hour.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <h3><button type="button" class="accordion__trigger" id="acc-2" aria-expanded="false" aria-controls="acc-panel-2">Where can I see my invoices?</button></h3>
+            <div class="accordion__panel" id="acc-panel-2" role="region" aria-labelledby="acc-2" hidden>
+              <p>Invoices are listed under Billing in your account settings and can be downloaded as PDF.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <h3><button type="button" class="accordion__trigger" id="acc-3" aria-expanded="false" aria-controls="acc-panel-3">How fast will I get a reply?</button></h3>
+            <div class="accordion__panel" id="acc-panel-3" role="region" aria-labelledby="acc-3" hidden>
+              <p>Most tickets receive a first response within one business day.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact us</h2>
+        <p class="hint"><span class="req" aria-hidden="true">*</span> Required fields</p>
+        <div id="error-summary" class="error-summary" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+        <div id="form-success" class="success" aria-live="polite" hidden></div>
+        <form id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+            <p class="hint" id="email-hint">We will only use this to reply to you.</p>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option>Billing</option>
+              <option>Technical problem</option>
+              <option>Account access</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+            <p class="field-error" id="message-error"></p>
+          </div>
+          <button type="submit" class="btn">Send message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>&copy; 2026 Example Support Co. A demo of <a href="https://github.com/">accessible-ui-kit</a>.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal lives outside #app so #app can be made inert while it is open -->
+  <div class="modal-backdrop" id="ticket-backdrop" hidden>
+    <div class="modal" id="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-title" aria-describedby="ticket-desc">
+      <h2 id="ticket-title">Open a new ticket</h2>
+      <p id="ticket-desc">Tell us briefly what went wrong and we will follow up by email.</p>
+      <div class="form-field">
+        <label for="ticket-subject">Subject</label>
+        <input type="text" id="ticket-subject" name="subject">
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--secondary" data-modal-close>Cancel</button>
+        <button type="button" class="btn" data-modal-close>Create ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/modal.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/accordion.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
