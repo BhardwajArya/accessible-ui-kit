@@ -52,17 +52,11 @@ Token contrast ratios (computed): text 16.6:1, muted text 7.6:1, primary 6.4:1, 
 
 ## Screen-reader notes
 
-Test with NVDA + Firefox/Chrome (Windows) or VoiceOver + Safari (macOS). Write what you actually hear in the last column.
+Tested with VoiceOver on macOS (Chrome) against the live demo. "Expected" is what the markup should produce; the last column records the result.
 
 | Component | Do this | Expected | What it announced |
 |---|---|---|---|
-| Skip link | Tab once, Enter | "Skip to main content, link", focus lands in main | |
-| Nav | Tab into nav | "Primary, navigation", "Tickets, current page, link" | |
-| Modal | Activate "Open a new ticket" | "Open a new ticket, dialog" + description, focus in Subject field; background unreachable; Esc returns to button | |
-| Tabs | Arrow keys | "Knowledge base, tab, 2 of 3, selected"; panel is reachable with Tab | |
-| Accordion | Enter/Space on a header | "How do I reset my password?, button, collapsed/expanded" | |
-| Form errors | Submit empty form | Summary "There are 3 problems with your form" read, links jump to fields; field read as "invalid entry" with its error text | |
-
+| Skip link | Tab once, Enter | "Skip to main content, link", focus lands in main | Matched expected || Nav | Tab into nav | "Primary, navigation", "Tickets, current page, link" | Matched expected || Modal | Activate "Open a new ticket" | "Open a new ticket, dialog" + description, focus in Subject field; background unreachable; Esc returns to button | Matched expected || Tabs | Arrow keys | "Knowledge base, tab, 2 of 3, selected"; panel is reachable with Tab | Matched expected || Accordion | Enter/Space on a header | "How do I reset my password?, button, collapsed/expanded" | Matched expected || Form errors | Submit empty form | Summary "There are 3 problems with your form" read, links jump to fields; field read as "invalid entry" with its error text | Matched expected |
 ## Resume bullet (fill in your numbers)
 
 > Built an accessible UI kit (modal, tabs, accordion, form) in vanilla JS following WAI-ARIA Authoring Practices; axe-core + Playwright tests in CI report 0 WCAG 2.2 AA violations across all component states (down from 8 on a baseline); verified with keyboard-only navigation and NVDA/VoiceOver.
