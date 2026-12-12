@@ -49,14 +49,12 @@
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    success.hidden = true;
     success.textContent = '';
     const errors = validate();
     render(errors);
     if (errors.length) { summary.focus(); return; }
     form.reset();
     success.textContent = 'Thanks. Your message has been sent.';
-    success.hidden = false;
   });
 
   // Clear a field's error as soon as the user fixes it

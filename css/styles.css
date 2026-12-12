@@ -121,6 +121,7 @@ textarea { min-height: 8rem; resize: vertical; }
 .error-summary h3 { margin-top: 0; color: var(--danger); }
 .error-summary a { color: var(--danger); font-weight: 600; }
 .success { border: 3px solid var(--success); color: var(--success); border-radius: var(--radius); padding: var(--space); font-weight: 600; }
+.success:empty { display: none; }
 .success::before { content: "\2713\00a0"; }
 
 /* Modal */

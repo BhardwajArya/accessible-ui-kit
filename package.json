@@ -6,7 +6,7 @@
   "scripts": {
     "start": "http-server . -p 4173 -c-1 --silent",
     "test": "playwright test",
-    "test:baseline": "BASELINE=1 playwright test tests/baseline.spec.js"
+    "test:baseline": "playwright test tests/baseline.spec.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
