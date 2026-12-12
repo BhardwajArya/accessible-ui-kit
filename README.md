@@ -2,7 +2,7 @@
 
 Four WCAG 2.2 AA components in plain HTML, CSS and JavaScript (no frameworks, no build step), built to the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) and checked with automated tests and manual screen-reader passes.
 
-**Live demo:** _add GitHub Pages link here_ · **CI:** _add Actions badge here_
+**Live demo:** https://bhardwajarya.github.io/accessible-ui-kit/ · [![a11y-tests](https://github.com/BhardwajArya/accessible-ui-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/BhardwajArya/accessible-ui-kit/actions/workflows/ci.yml)
 
 > ⚠️ **`before.html` is intentionally broken.** It is the baseline used to measure improvement (div buttons, low contrast, unlabeled inputs, no alt text, no landmarks). Do not copy anything from it.
 
@@ -20,8 +20,8 @@ Four WCAG 2.2 AA components in plain HTML, CSS and JavaScript (no frameworks, no
 
 | | `before.html` | accessible kit (`index.html`) |
 |---|---|---|
-| axe violations (rules) | **X** _(run `npm run test:baseline`, or axe DevTools)_ | **0** (every state, see below) |
-| Lighthouse accessibility | **X** | **X** |
+| axe violations (rules) | **8** (38 elements) | **0** (every state, see below) |
+| Lighthouse accessibility | **52** | **100** |
 
 Fill the X values from your own runs. States covered by the axe tests: default, modal open, each of the 3 tabs, accordion expanded, form with errors, form success.
 
@@ -65,4 +65,4 @@ Test with NVDA + Firefox/Chrome (Windows) or VoiceOver + Safari (macOS). Write w
 
 ## Resume bullet (fill in your numbers)
 
-> Built an accessible UI kit (modal, tabs, accordion, form) in vanilla JS following WAI-ARIA Authoring Practices; axe-core + Playwright tests in CI report 0 WCAG 2.2 AA violations across all component states (down from X on a baseline); verified with keyboard-only navigation and NVDA/VoiceOver.
+> Built an accessible UI kit (modal, tabs, accordion, form) in vanilla JS following WAI-ARIA Authoring Practices; axe-core + Playwright tests in CI report 0 WCAG 2.2 AA violations across all component states (down from 8 on a baseline); verified with keyboard-only navigation and NVDA/VoiceOver.
